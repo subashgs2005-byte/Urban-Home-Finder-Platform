@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Upload Property - Urban Home Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --primary-light: #dbeafe;
+        --sale-color: #16a34a;
+        --sale-dark: #15803d;
+        --text-main: #1e293b;
+        --text-muted: #64748b;
+        --bg-page: #f0f4f8;
+        --bg-card: #ffffff;
+        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 6px 24px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.14);
+        --radius: 14px;
+        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", sans-serif;
+      }
+
+      body {
+        background: var(--bg-page);
+        color: var(--text-main);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ─── HEADER ─── */
+      header {
+        background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #3b82f6 100%);
+        color: white;
+        padding: 28px 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "";
+        position: absolute;
+        top: -60px;
+        right: -60px;
+        width: 220px;
+        height: 220px;
+        background: rgba(255, 255, 255, 0.07);
+        border-radius: 50%;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        bottom: -40px;
+        left: 15%;
+        width: 140px;
+        height: 140px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+      }
+
+      .header-content {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .header-content h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      .header-content h1 span {
+        margin-right: 10px;
+      }
+
+      .back-btn {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(8px);
+        color: white;
+        padding: 10px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.28);
+        transform: translateX(-2px);
+      }
+
+      /* ─── PAGE BODY ─── */
+      .page-body {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 36px 20px 60px;
+      }
+
+      /* ─── FORM CARD ─── */
+      .form-card {
+        background: var(--bg-card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-md);
+        border: 1px solid #e2e8f0;
+        width: 100%;
+        max-width: 480px;
+        padding: 36px 32px 40px;
+        animation: cardFadeUp 0.45s ease both;
+      }
+
+      @keyframes cardFadeUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ─── FORM HEADER ─── */
+      .form-header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .form-header h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-main);
+        letter-spacing: -0.3px;
+      }
+
+      .form-header p {
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+
+      /* ─── INPUT GROUP ─── */
+      .input-group {
+        margin-bottom: 20px;
+      }
+
+      .input-group label {
+        font-weight: 600;
+        font-size: 13px;
+        display: block;
+        margin-bottom: 7px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+
+      /* ─── SELECT ─── */
+      select {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #e2e8f0;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        color: var(--text-main);
+        background: #f8fafc;
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 14px center;
+        padding-right: 38px;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      /* ─── TEXT INPUT ─── */
+      input[type="text"] {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 10px;
+        border: 1.5px solid #e2e8f0;
+        font-size: 14px;
+        font-family: "Inter", sans-serif;
+        color: var(--text-main);
+        background: #f8fafc;
+        transition: var(--transition);
+      }
+
+      input[type="text"]::placeholder {
+        color: #94a3b8;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      /* ─── CONDITIONAL DETAILS SECTION ─── */
+      .details-section {
+        overflow: hidden;
+        max-height: 0;
+        opacity: 0;
+        margin-bottom: 0;
+        transition: max-height 0.42s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity 0.3s ease,
+                    margin-bottom 0.3s ease;
+      }
+
+      .details-section.open {
+        max-height: 500px;
+        opacity: 1;
+        margin-bottom: 8px;
+      }
+
+      .details-section-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 0.7px;
+        padding-bottom: 8px;
+        border-bottom: 1.5px solid var(--primary-light);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .detail-grid .input-group {
+        margin-bottom: 0;
+      }
+
+      /* ─── FILE INPUT ─── */
+      .file-input-wrap {
+        position: relative;
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 10px;
+        background: #f8fafc;
+        transition: var(--transition);
+        overflow: hidden;
+      }
+
+      .file-input-wrap:hover {
+        border-color: var(--primary);
+        background: #f0f7ff;
+      }
+
+      .file-input-wrap.has-file {
+        border-color: var(--sale-color);
+        background: #f0fdf4;
+      }
+
+      .file-input-wrap input[type="file"] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      .file-label {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px 24px;
+        pointer-events: none;
+        transition: var(--transition);
+      }
+
+      .file-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+        transition: var(--transition);
+      }
+
+      .file-input-wrap:hover .file-icon {
+        transform: translateY(-3px);
+      }
+
+      .file-label-text {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-main);
+      }
+
+      .file-label-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 3px;
+      }
+
+      .file-name-display {
+        font-size: 13px;
+        color: var(--sale-color);
+        font-weight: 600;
+        margin-top: 4px;
+        display: none;
+      }
+
+      .file-input-wrap.has-file .file-label-text {
+        color: var(--sale-color);
+      }
+
+      .file-input-wrap.has-file .file-name-display {
+        display: block;
+      }
+
+      /* ─── PREVIEW THUMBNAIL ─── */
+      .preview-thumb {
+        width: 100%;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-top: 10px;
+        display: none;
+        border: 1px solid #e2e8f0;
+      }
+
+      .preview-thumb.visible {
+        display: block;
+      }
+
+      /* ─── SUBMIT BUTTON ─── */
+      .submit-btn {
+        width: 100%;
+        padding: 13px 28px;
+        border-radius: 10px;
+        border: none;
+        background: linear-gradient(135deg, var(--sale-color), var(--sale-dark));
+        color: white;
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: 0 3px 10px rgba(22, 163, 74, 0.35);
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 16px rgba(22, 163, 74, 0.45);
+      }
+
+      .submit-btn:active {
+        transform: translateY(0);
+      }
+
+      .submit-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: 0 3px 10px rgba(22, 163, 74, 0.2);
+      }
+
+      /* ─── TOAST ─── */
+      .toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        translate: -50% 120%;
+        background: var(--text-main);
+        color: white;
+        padding: 14px 24px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        box-shadow: var(--shadow-lg);
+        z-index: 200;
+        transition: translate 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .toast.show {
+        translate: -50% 0;
+      }
+
+      .toast.success {
+        background: var(--sale-color);
+      }
+
+      .toast.error {
+        background: #dc2626;
+      }
+
+      /* ─── RESPONSIVE ─── */
+      @media (max-width: 600px) {
+        header {
+          padding: 22px 18px;
+        }
+        .header-content h1 {
+          font-size: 20px;
+        }
+        .page-body {
+          padding: 24px 14px 50px;
+        }
+        .form-card {
+          padding: 28px 22px 34px;
+        }
+        .detail-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header>
+      <div class="header-content">
+        <h1><span>📤</span> Upload Property</h1>
+        <a href="home.html" class="back-btn">← Back</a>
+      </div>
+    </header>
+
+    <!-- FORM -->
+    <div class="page-body">
+      <div class="form-card">
+        <div class="form-header">
+          <h2>🏡 List Your Property</h2>
+          <p>Fill in the details and upload an image to get started</p>
+        </div>
+
+        <form id="f">
+          <!-- Type -->
+          <div class="input-group">
+            <label for="type">Property Type</label>
+            <select name="type" id="type" required>
+              <option value="">Select type</option>
+              <option value="land">Land</option>
+              <option value="house">House</option>
+            </select>
+          </div>
+
+          <!-- Purpose -->
+          <div class="input-group">
+            <label for="purpose">Purpose</label>
+            <select name="purpose" id="purpose" required>
+              <option value="">Select purpose</option>
+              <option value="sale">For Sale</option>
+              <option value="rent">For Rent</option>
+            </select>
+          </div>
+
+          <!-- Price -->
+          <div class="input-group">
+            <label for="price">Price (₹)</label>
+            <input type="text" name="price" id="price" placeholder="e.g. 25,00,000" required />
+          </div>
+
+          <!-- Location -->
+          <div class="input-group">
+            <label for="location">Location</label>
+            <input type="text" name="location" id="location" placeholder="e.g. T. Nagar, Chennai" required />
+          </div>
+
+          <!-- ─── LAND DETAILS (visible only when type = land) ─── -->
+          <div class="details-section" id="landSection">
+            <div class="details-section-title">🏞️ Land Details</div>
+            <div class="detail-grid">
+              <div class="input-group">
+                <label for="landArea">Total Area</label>
+                <input type="text" name="area" id="landArea" placeholder="e.g. 2400 sq ft" />
+              </div>
+              <div class="input-group">
+                <label for="dimensions">Plot Dimensions</label>
+                <input type="text" name="dimensions" id="dimensions" placeholder="e.g. 40 × 60 ft" />
+              </div>
+              <div class="input-group">
+                <label for="landType">Land Type</label>
+                <select name="landType" id="landType">
+                  <option value="">Select land type</option>
+                  <option value="agricultural">Agricultural</option>
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="industrial">Industrial</option>
+                  <option value="vacant">Vacant</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="zone">Zone / Use</label>
+                <select name="zone" id="zone">
+                  <option value="">Select zone</option>
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="mixed-use">Mixed-Use</option>
+                  <option value="industrial">Industrial</option>
+                  <option value="green-belt">Green Belt</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── HOUSE DETAILS (visible only when type = house) ─── -->
+          <div class="details-section" id="houseSection">
+            <div class="details-section-title">🏠 House Details</div>
+            <div class="detail-grid">
+              <div class="input-group">
+                <label for="houseArea">Total Area</label>
+                <input type="text" name="area" id="houseArea" placeholder="e.g. 1800 sq ft" />
+              </div>
+              <div class="input-group">
+                <label for="bedrooms">Bedrooms</label>
+                <select name="bedrooms" id="bedrooms">
+                  <option value="">Select count</option>
+                  <option value="1">1 Bedroom</option>
+                  <option value="2">2 Bedrooms</option>
+                  <option value="3">3 Bedrooms</option>
+                  <option value="4">4 Bedrooms</option>
+                  <option value="5+">5+ Bedrooms</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="parking">Parking Spots</label>
+                <select name="parking" id="parking">
+                  <option value="">Select count</option>
+                  <option value="0">None</option>
+                  <option value="1">1 Spot</option>
+                  <option value="2">2 Spots</option>
+                  <option value="3">3 Spots</option>
+                  <option value="4+">4+ Spots</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="allowed">Allowed</label>
+                <select name="allowed" id="allowed">
+                  <option value="">Select option</option>
+                  <option value="family">Family</option>
+                  <option value="bachelor">Bachelor</option>
+                  <option value="couples">Couples</option>
+                  <option value="any">Any</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image -->
+          <div class="input-group">
+            <label>Property Image</label>
+            <div class="file-input-wrap" id="fileWrap">
+              <input type="file" name="image" id="image" accept="image/*" required />
+              <div class="file-label">
+                <span class="file-icon">🖼️</span>
+                <span class="file-label-text">Click or drag to upload</span>
+                <span class="file-label-sub">JPG, PNG, WEBP — max 5 MB</span>
+                <span class="file-name-display" id="fileNameDisplay"></span>
+              </div>
+            </div>
+            <img class="preview-thumb" id="previewThumb" src="" alt="Preview" />
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span>📤</span> Upload Property
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      const API_BASE = "http://localhost:5000";
+
+      /* ─── TYPE TOGGLE: show/hide Land or House details ─── */
+      const landSection  = document.getElementById("landSection");
+      const houseSection = document.getElementById("houseSection");
+
+      document.getElementById("type").addEventListener("change", function () {
+        const val = this.value;
+
+        // Clear land fields when leaving land
+        if (val !== "land") {
+          document.getElementById("landArea").value   = "";
+          document.getElementById("dimensions").value = "";
+          document.getElementById("landType").value   = "";
+          document.getElementById("zone").value       = "";
+        }
+        // Clear house fields when leaving house
+        if (val !== "house") {
+          document.getElementById("houseArea").value  = "";
+          document.getElementById("bedrooms").value   = "";
+          document.getElementById("parking").value    = "";
+          document.getElementById("allowed").value    = "";
+        }
+
+        landSection.classList.toggle("open",  val === "land");
+        houseSection.classList.toggle("open", val === "house");
+      });
+
+      /* ─── FILE INPUT: preview + name display ─── */
+      document.getElementById("image").addEventListener("change", function () {
+        const file   = this.files[0];
+        const wrap   = document.getElementById("fileWrap");
+        const nameEl = document.getElementById("fileNameDisplay");
+        const thumb  = document.getElementById("previewThumb");
+
+        if (file) {
+          wrap.classList.add("has-file");
+          nameEl.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            thumb.src = e.target.result;
+            thumb.classList.add("visible");
+          };
+          reader.readAsDataURL(file);
+        } else {
+          wrap.classList.remove("has-file");
+          nameEl.textContent = "";
+          thumb.classList.remove("visible");
+        }
+      });
+
+      /* ─── TOAST HELPER ─── */
+      let toastTimer;
+      function showToast(msg, type = "success") {
+        const t = document.getElementById("toast");
+        t.className = "toast " + type;
+        t.innerHTML = (type === "success" ? "✅ " : "❌ ") + msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+      }
+
+      /* ─── FULL RESET ─── */
+      function resetForm() {
+        document.getElementById("f").reset();
+        document.getElementById("fileWrap").classList.remove("has-file");
+        document.getElementById("fileNameDisplay").textContent = "";
+        document.getElementById("previewThumb").classList.remove("visible");
+        landSection.classList.remove("open");
+        houseSection.classList.remove("open");
+      }
+
+      /* ─── SUBMIT ─── */
+      document.getElementById("f").onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳</span> Uploading…';
+
+        try {
+          const token = localStorage.getItem("token");
+          const res = await fetch(API_BASE + "/api/property/add", {
+            method: "POST",
+            headers: { Authorization: token },
+            body: new FormData(document.getElementById("f")),
+          });
+
+          if (!res.ok) throw new Error("Server error");
+
+          showToast("Property uploaded successfully!", "success");
+          resetForm();
+        } catch (err) {
+          showToast("Upload failed. Please try again.", "error");
+          console.error(err);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<span>📤</span> Upload Property';
+        }
+      };
+    </script>
+  </body>
+</html>
